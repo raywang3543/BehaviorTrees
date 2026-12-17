@@ -1,5 +1,5 @@
 {
-  "installCommand": "pnpm install",
+  "installCommand": "pnpm -w --filter @behaviortrees/editor... --filter @behaviortrees/devtools install --frozen-lockfile",
   "buildCommand": "pnpm exec turbo run build --filter=@behaviortrees/editor",
   "outputDirectory": "dist",
   "redirects": [

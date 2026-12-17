@@ -27,9 +27,7 @@ if not errorlevel 1 (
 pushd "%~dp0" || exit /b 1
 node -e "if(!process.version.startsWith('v24.')) { console.error('Install Node.js 24 and pnpm.'); process.exit(1) }"
 if errorlevel 1 goto failed
-call pnpm install --frozen-lockfile --prefer-offline
-if errorlevel 1 goto failed
-call pnpm --filter behaviortrees build
+call pnpm run setup:web
 if errorlevel 1 goto failed
 echo Starting %url%
 call pnpm --filter @behaviortrees/editor dev --host 127.0.0.1 --port %port% --strictPort

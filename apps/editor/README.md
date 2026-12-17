@@ -5,7 +5,7 @@ The editor at [www.behaviortrees.com](https://www.behaviortrees.com). A ground-u
 ## Development
 
 ```sh
-pnpm install
+pnpm -w run setup:web
 pnpm dev        # dev server
 pnpm test       # vitest
 pnpm build      # type-check + production build

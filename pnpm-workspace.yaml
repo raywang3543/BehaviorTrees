@@ -1,3 +1,7 @@
+# The root runs the local MCP server. Install editors and development tools
+# explicitly with setup:web, setup:desktop, setup:cli or setup:dev.
+recursiveInstall: false
+
 packages:
   - apps/*
   - packages/*
@@ -22,9 +26,16 @@ onlyBuiltDependencies:
   - '@posthog/cli'
   - electron
 
+# pnpm already installs the platform-specific @esbuild binary. Keep its
+# JavaScript launcher instead of copying a second binary into esbuild/bin.
+ignoredBuiltDependencies:
+  - esbuild
+
 # Vercel typechecks api/ functions with a TypeScript language service that
 # doesn't resolve symlinks, so from @types/node's symlinked path it can't see
 # undici-types inside .pnpm, and fetch's Response types as an empty interface.
 # Hoisting it to the root node_modules puts it on that lookup path.
 publicHoistPattern:
   - undici-types
+  # Keep the root turbo scripts available after setup:dev.
+  - turbo

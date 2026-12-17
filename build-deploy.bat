@@ -7,10 +7,8 @@ if errorlevel 1 goto failed
 
 cd /d "%~dp0" || goto failed
 echo Building content site with Astro...
-if not exist "node_modules\.bin\turbo.cmd" (
-    call pnpm install --frozen-lockfile
-    if errorlevel 1 goto failed
-)
+call pnpm --filter @behaviortrees/site... --filter @behaviortrees/devtools install --frozen-lockfile
+if errorlevel 1 goto failed
 call pnpm exec turbo run build --filter=@behaviortrees/site
 if errorlevel 1 goto failed
 

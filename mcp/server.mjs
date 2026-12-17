@@ -1,14 +1,11 @@
-import { createRequire, registerHooks } from 'node:module';
+import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
-
-const cliPackage = new URL('../packages/cli/package.json', import.meta.url);
-const requireFromCli = createRequire(cliPackage);
-const { build } = requireFromCli('esbuild');
-const { serveStdio } = requireFromCli('@modelcontextprotocol/server/stdio');
-const pkg = requireFromCli('./package.json');
+import { build } from 'esbuild';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import pkg from '../packages/cli/package.json' with { type: 'json' };
 
 const { outputFiles } = await build({
-	absWorkingDir: fileURLToPath(new URL('.', cliPackage)),
+	absWorkingDir: fileURLToPath(new URL('../packages/cli/', import.meta.url)),
 	entryPoints: ['src/mcp.ts'],
 	bundle: true,
 	write: false,
@@ -19,7 +16,7 @@ const { outputFiles } = await build({
 });
 
 // Load the in-memory bundle from this package so Node resolves its external dependencies here.
-const entryUrl = new URL('mcp.generated.mjs', cliPackage).href;
+const entryUrl = new URL('mcp.generated.mjs', import.meta.url).href;
 const hooks = registerHooks({
 	resolve: (specifier, context, next) => specifier === entryUrl
 		? { url: entryUrl, shortCircuit: true }

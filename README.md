@@ -12,7 +12,19 @@ Originally based on [behavior3editor](https://github.com/behavior3/behavior3edit
 
 ## MCP server and CLI
 
-This repo also contains an [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server for behavior trees, so AI assistants like Claude can write a tree, check it, and hand you a link that opens it in the editor. Its source is in [`packages/cli`](packages/cli) and it's built on the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) (`@modelcontextprotocol/sdk`). The tools are registered in [`packages/cli/src/mcp.ts`](packages/cli/src/mcp.ts), and the Streamable HTTP transport is in [`src/http.ts`](packages/cli/src/http.ts).
+This repo also contains an [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server for behavior trees, so AI assistants like Claude can write a tree, check it, and hand you a link that opens it in the editor. Its source is in [`packages/cli`](packages/cli) and it's built on the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) (`@modelcontextprotocol/server`). The tools are registered in [`packages/cli/src/mcp.ts`](packages/cli/src/mcp.ts), and the Streamable HTTP transport is in [`src/http.ts`](packages/cli/src/http.ts).
+
+### Run the local MCP server
+
+Use Node.js 24 and pnpm 10.30.1 in the repository root. The default install prepares the stdio server and local examples. It skips the editor toolchain, Electron, the content site and workspace development tools.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run mcp:test
+node mcp/server.mjs
+```
+
+For an MCP client, use `node` with the absolute path to `mcp/server.mjs` as its argument. The server bundles the local TypeScript sources in memory. Only `read_guide` needs network access. The tests use a local HTTP fixture for this tool.
 
 | MCP tool | What it does |
 |------|------------|
@@ -56,16 +68,24 @@ A pnpm + [Turborepo](https://turborepo.com) monorepo:
 - **Shareable links**: Copy link puts the whole tree in a URL that opens it in the editor
 - **No lock-in**: runs in the browser, no accounts, no external tools or engines required
 
+## Optional tools
+
+- Web editor: `./start-service.sh` or `start-service.bat` runs `pnpm run setup:web` and starts Vite on port 7007.
+- Local CLI: run `pnpm run setup:cli`, then `pnpm --filter behaviortrees build` and `node packages/cli/dist/cli.js --help`.
+- Full workspace: run `pnpm run setup:dev` before using the root development, build, lint or test commands.
+
+Focused installs can leave previously installed packages on disk. To return to an MCP-only install, stop the tools, move aside the root and workspace packages’ `node_modules` directories, and repeat the local MCP setup. Leave the separate classic editor and the shared pnpm store in place.
+
 ## Desktop client
 
-Use Node.js 24 and pnpm 10.30.1. Run `pnpm install --frozen-lockfile` to apply the pinned Electron patch, then `pnpm run client`. You can also use `./start-client.sh` or `start-client.bat`. The first launch installs Electron in `.electron/<version>/<platform>-<arch>/` for a standalone clone. SakuraGame submodules share `ThirdParty/.electron/`.
+Use `pnpm run client`, `./start-client.sh` or `start-client.bat`. The launchers prepare desktop dependencies on demand via `pnpm run setup:desktop`. The first launch installs Electron in `.electron/<version>/<platform>-<arch>/` for a standalone clone. SakuraGame submodules share `ThirdParty/.electron/`.
 
 ## Development
 
 ```sh
-git clone https://github.com/behaviortrees/behaviortrees.git
-cd behaviortrees
-pnpm install
+git clone https://github.com/raywang3543/BehaviorTrees.git
+cd BehaviorTrees
+pnpm run setup:dev
 
 pnpm dev --filter @behaviortrees/editor   # React editor (Vite)
 pnpm dev --filter @behaviortrees/site     # guides site (Astro)

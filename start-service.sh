@@ -28,7 +28,6 @@ if ! command -v node >/dev/null || [[ "$(node --version)" != v24.* ]] || ! comma
 fi
 
 cd -- "$editor"
-pnpm install --frozen-lockfile --prefer-offline
-pnpm --filter behaviortrees build
+pnpm run setup:web
 printf 'Starting Behavior3 editor at %s\n' "$url"
 exec pnpm --filter @behaviortrees/editor dev --host 127.0.0.1 --port "$port" --strictPort

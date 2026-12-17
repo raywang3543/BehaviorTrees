@@ -47,7 +47,7 @@ run_with_node 14 16 ./node_modules/.bin/gulp build
 cd "$ROOT"
 
 echo "==> Building content site (Astro)"
-[ -d node_modules ] || run_with_node 22 99 pnpm install --frozen-lockfile
+run_with_node 22 99 pnpm --filter @behaviortrees/site... --filter @behaviortrees/devtools install --frozen-lockfile
 run_with_node 22 99 pnpm exec turbo run build --filter=@behaviortrees/site
 
 echo "==> Assembling deploy/"

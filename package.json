@@ -11,16 +11,27 @@
         "node": ">=22.22"
     },
     "scripts": {
-        "client": "pnpm --filter @behaviortrees/editor-desktop build && pnpm --filter @behaviortrees/editor-desktop exec electron .",
+        "client": "pnpm run setup:desktop && pnpm --filter @behaviortrees/editor-desktop build && pnpm --filter @behaviortrees/editor-desktop exec electron .",
         "build": "turbo run build",
         "build:classic": "cd apps/editor-classic && ([ -d node_modules ] || npm install --ignore-scripts --no-audit --no-fund) && ([ -d bower_components ] || npx bower install --config.interactive=false) && ./node_modules/.bin/gulp build",
         "build:all": "turbo run build build:classic",
         "dev": "turbo run dev",
         "lint": "turbo run lint",
-        "test": "turbo run test"
+        "test": "turbo run test",
+        "mcp": "node mcp/server.mjs",
+        "mcp:test": "node --test mcp/test.mjs",
+        "setup:dev": "pnpm --filter \"*\" install --frozen-lockfile --prod=false",
+        "setup:web": "pnpm --filter behaviortrees-monorepo --filter @behaviortrees/editor... install --frozen-lockfile --prefer-offline --prod=false",
+        "setup:desktop": "pnpm --filter behaviortrees-monorepo --filter @behaviortrees/editor... --filter @behaviortrees/editor-desktop install --frozen-lockfile --prefer-offline --prod=false",
+        "setup:cli": "pnpm --filter behaviortrees-monorepo --filter behaviortrees... install --frozen-lockfile --prefer-offline --prod=false"
     },
-    "devDependencies": {
-        "turbo": "^2.11.10"
+    "dependencies": {
+        "@behaviortrees/examples": "workspace:*",
+        "@modelcontextprotocol/server": "2.5.0",
+        "@xmldom/xmldom": "^0.9.12",
+        "esbuild": "0.28.2",
+        "uuid": "^11.1.1",
+        "zod": "4.6.7"
     },
     "pnpm": {
         "patchedDependencies": {
