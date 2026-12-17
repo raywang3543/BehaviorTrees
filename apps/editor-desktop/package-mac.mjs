@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { packager } from '@electron/packager';
@@ -12,8 +12,10 @@ const { productName: name, version, license, main, devDependencies } = manifest;
 
 if (process.platform !== 'darwin') throw new Error('Run this packaging command on macOS.');
 
-const stage = await mkdtemp(join(tmpdir(), 'behaviortrees-desktop-'));
+const work = await mkdtemp(join(tmpdir(), 'behaviortrees-desktop-'));
+const stage = join(work, 'app');
 try {
+  await mkdir(stage);
   execFileSync('pnpm', ['run', 'build'], { cwd: here, stdio: 'inherit' });
   await cp(join(here, 'dist', 'web'), join(stage, 'web'), { recursive: true });
 
@@ -30,6 +32,8 @@ try {
 
   const bundles = await packager({
     dir: stage,
+    // Packager clears its temp directory on startup. Keep parallel builds isolated.
+    tmpdir: work,
     out: join(here, 'dist'),
     name,
     platform: 'darwin',
@@ -48,5 +52,5 @@ try {
     console.log(bundle);
   }
 } finally {
-  await rm(stage, { force: true, recursive: true });
+  await rm(work, { force: true, recursive: true });
 }
