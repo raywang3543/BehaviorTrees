@@ -48,3 +48,4 @@ ignore-*
 
 **/.claude/settings.local.json
 .vercel
+/.electron/

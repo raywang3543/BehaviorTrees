@@ -56,6 +56,10 @@ A pnpm + [Turborepo](https://turborepo.com) monorepo:
 - **Shareable links**: Copy link puts the whole tree in a URL that opens it in the editor
 - **No lock-in**: runs in the browser, no accounts, no external tools or engines required
 
+## Desktop client
+
+Use Node.js 24 and pnpm 10.30.1. Run `pnpm install --frozen-lockfile` to apply the pinned Electron patch, then `pnpm run client`. You can also use `./start-client.sh` or `start-client.bat`. The first launch installs Electron in `.electron/<version>/<platform>-<arch>/` for a standalone clone. SakuraGame submodules share `ThirdParty/.electron/`.
+
 ## Development
 
 ```sh

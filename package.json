@@ -11,6 +11,7 @@
         "node": ">=22.22"
     },
     "scripts": {
+        "client": "pnpm --filter @behaviortrees/editor-desktop build && pnpm --filter @behaviortrees/editor-desktop exec electron .",
         "build": "turbo run build",
         "build:classic": "cd apps/editor-classic && ([ -d node_modules ] || npm install --ignore-scripts --no-audit --no-fund) && ([ -d bower_components ] || npx bower install --config.interactive=false) && ./node_modules/.bin/gulp build",
         "build:all": "turbo run build build:classic",
@@ -22,6 +23,9 @@
         "turbo": "^2.11.10"
     },
     "pnpm": {
+        "patchedDependencies": {
+            "electron@45.6.1": "patches/electron.patch"
+        },
         "overrides": {
             "eslint>minimatch": "^11.0.1",
             "@eslint/config-array>minimatch": "^11.0.1",
